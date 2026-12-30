@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="180" alt="WarpBrowser dotted warp ring"></p>
+<p align="center"><img src="assets/logo.png" width="180" alt="WarpBrowser dotted warp ring"></p>
 
 # NeuGI WarpBrowser
 
@@ -12,7 +12,7 @@ No JavaScript. No cookies. No login. No forms. Nothing executed.
 
 ## Rust lane
 
-WarpBrowser juga tersedia sebagai Rust lane di [ship-ecosystem](https://github.com/neugi-lab/ship-ecosystem/tree/main/crates/warpbrowser) (`crates/warpbrowser`, sebelumnya `mothership-rust`). Logo di atas adalah logo baru Rust lane tersebut, disinkronkan dari `crates/warpbrowser/assets/logo.svg`. Rust lane terukur sekitar 4.0 MB peak RSS:
+WarpBrowser juga tersedia sebagai Rust lane di [ship-ecosystem](https://github.com/neugi-lab/ship-ecosystem/tree/main/crates/warpbrowser) (`crates/warpbrowser`, sebelumnya `mothership-rust`). Logo di atas adalah logo baru Rust lane tersebut, disinkronkan dari `crates/warpbrowser/assets/logo.png`. Rust lane terukur sekitar 4.0 MB peak RSS:
 
 ```sh
 cargo build --release -p warpbrowser
