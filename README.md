@@ -10,6 +10,17 @@ MotherShip clean JSON: title, text, links, status, timing.
 
 No JavaScript. No cookies. No login. No forms. Nothing executed.
 
+## Rust lane
+
+WarpBrowser juga tersedia sebagai Rust lane di [ship-ecosystem](https://github.com/neugi-lab/ship-ecosystem/tree/main/crates/warpbrowser) (`crates/warpbrowser`, sebelumnya `mothership-rust`). Logo di atas adalah logo baru Rust lane tersebut, disinkronkan dari `crates/warpbrowser/assets/logo.svg`. Rust lane terukur sekitar 4.0 MB peak RSS:
+
+```sh
+cargo build --release -p warpbrowser
+./target/release/warpbrowser fetch https://example.com --text
+```
+
+Repo ini tetap lane Python (24 MB); keduanya memakai kontrak yang sama: URL publik masuk, JSON bersih keluar.
+
 ## Why: the RSS bill
 
 MotherShip's own Windows reaudit (v0.10.7, full load) measured the
