@@ -5,7 +5,7 @@
 # NeuGI WarpBrowser
 
 The lightweight agent browser lane of the
-[NeuGI Ship Ecosystem](../README.md). An AI agent that needs to read
+[NeuGI Ship Ecosystem](https://github.com/neugi-lab/ship-ecosystem). An AI agent that needs to read
 a public page does not need a full browser: no JavaScript engine, no
 cookies, no login session, no 646 MB resident set. WarpBrowser
 fetches the page and returns clean JSON: title, text, links, and a
@@ -30,7 +30,7 @@ leaves the ship.
 | Controlled Chrome it replaces | **646 MB** peak RSS |
 | Earlier Python prototype | 23.8 MB peak RSS, same job |
 
-Full record in [MEASURED.json](../MEASURED.json).
+Full record in [MEASURED.json](https://github.com/neugi-lab/ship-ecosystem/blob/main/MEASURED.json).
 
 ## Run it alone
 
@@ -76,6 +76,6 @@ watches. WarpBrowser handles the reading an agent does all day, at
   standard launch step.
 
 Lane artwork by Rangga Prayoga Hermawan, Founder/CEO of NeuGI,
-Jakarta. Identity: navy `#070d1f`, orange `#ff7a1a`, bone `#f5f0e6`.
+Jakarta, since July 2025. rangga@neugi.com. Identity: navy `#070d1f`, orange `#ff7a1a`, bone `#f5f0e6`.
 
 MIT, NeuGI team. More at [neugi.com](https://neugi.com).
