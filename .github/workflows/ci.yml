@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo test --release
+        run: cargo test --release
+      - name: Smoke fetch example.com
+        run: |
+          cargo build --release
+          ./target/release/warpbrowser fetch https://example.com | tee /tmp/fetch.out
+          grep -qi 'example' /tmp/fetch.out
+      - name: SSRF guard refuses loopback
+        run: |
+          set +e
+          ./target/release/warpbrowser fetch http://127.0.0.1/ > /tmp/ssrf.out 2>&1
+          code=$?
+          cat /tmp/ssrf.out
+          echo "exit=$code"
+          test "$code" -ne 0
