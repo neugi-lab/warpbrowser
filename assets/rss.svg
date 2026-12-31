@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470"><rect width="980" height="470" rx="28" fill="#070d1f"/><text x="36" y="52" font-family="monospace" font-size="26" fill="#ff7a1a">RSS: why WarpBrowser exists</text><text x="36" y="76" font-family="monospace" font-size="19" fill="#f5f0e6">Controlled Chrome (MotherShip audit)</text><rect x="36" y="86" width="620" height="30" rx="6" fill="#8a93a6"/><text x="668" y="108" font-family="monospace" font-size="20" fill="#f5f0e6">646 MB</text><text x="36" y="168" font-family="monospace" font-size="19" fill="#f5f0e6">MotherShip core, no browser</text><rect x="36" y="178" width="155" height="30" rx="6" fill="#f5f0e6"/><text x="203" y="200" font-family="monospace" font-size="20" fill="#f5f0e6">162 MB</text><text x="36" y="260" font-family="monospace" font-size="19" fill="#f5f0e6">WarpBrowser fetch (measured)</text><rect x="36" y="270" width="23" height="30" rx="6" fill="#ff7a1a"/><text x="71" y="292" font-family="monospace" font-size="20" fill="#f5f0e6">24 MB</text><text x="36" y="352" font-family="monospace" font-size="19" fill="#f5f0e6">MotherShip + WarpBrowser</text><rect x="36" y="362" width="179" height="30" rx="6" fill="#ffb37a"/><text x="227" y="384" font-family="monospace" font-size="20" fill="#f5f0e6">186 MB</text><text x="36" y="452" font-family="monospace" font-size="16" fill="#8a93a6">Chrome + core: MotherShip Windows reaudit v0.10.7. WarpBrowser: maxrss, 3 fetches, 30 Dec 2026.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-label="Peak RSS in megabytes: controlled Chrome 646, WarpBrowser 4.0, ShipVoyage 3.1, ShipDock 2.6, PoD 2.4">
+<rect width="880" height="430" rx="18" fill="#070d1f"/>
+<text x="36" y="44" fill="#f5f0e6" font-family="ui-monospace,monospace" font-size="20" font-weight="bold">Peak RSS, MB. Lower is lighter.</text>
+<text x="36" y="70" fill="#9aa3b8" font-family="ui-monospace,monospace" font-size="13">Measured 30 Dec 2026, release build, LTO, stripped. Linear scale.</text>
+<g font-family="ui-monospace,monospace" font-size="15" fill="#f5f0e6">
+<text x="36" y="118">Controlled Chrome</text>
+<rect x="250" y="102" width="500" height="22" rx="4" fill="#5b6478"/>
+<text x="762" y="118" font-weight="bold">646</text>
+<text x="36" y="166">WarpBrowser</text>
+<rect x="250" y="150" width="8" height="22" rx="4" fill="#ff7a1a"/>
+<text x="270" y="166" font-weight="bold">4.0</text>
+<text x="330" y="166" fill="#9aa3b8" font-size="13">161x lighter than Chrome</text>
+<text x="36" y="214">ShipVoyage</text>
+<rect x="250" y="198" width="8" height="22" rx="4" fill="#ff7a1a"/>
+<text x="270" y="214" font-weight="bold">3.1</text>
+<text x="36" y="262">ShipDock</text>
+<rect x="250" y="246" width="8" height="22" rx="4" fill="#ff7a1a"/>
+<text x="270" y="262" font-weight="bold">2.6</text>
+<text x="36" y="310">PoD</text>
+<rect x="250" y="294" width="8" height="22" rx="4" fill="#ff7a1a"/>
+<text x="270" y="310" font-weight="bold">2.4</text>
+</g>
+<line x1="36" y1="344" x2="844" y2="344" stroke="#2a3350"/>
+<text x="36" y="372" fill="#9aa3b8" font-family="ui-monospace,monospace" font-size="13">Rust bars drawn at an 8 px floor so they stay visible. Labels are the exact measured values.</text>
+<text x="36" y="398" fill="#f5f0e6" font-family="ui-monospace,monospace" font-size="14">Four lanes together: 12.1 MB peak RSS. Test suite: 15 of 15 green.</text>
+</svg>

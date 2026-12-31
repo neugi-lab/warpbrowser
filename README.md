@@ -1,96 +1,81 @@
-<p align="center"><img src="assets/logo.png" width="180" alt="WarpBrowser dotted warp ring"></p>
+<p align="center"><img src="assets/logo.png" width="720" alt="NeuGI WarpBrowser"></p>
+
+<p align="center"><b>4.0 MB to read a page. Controlled Chrome peaks at 646 MB.</b></p>
 
 # NeuGI WarpBrowser
 
-**The lightweight agent browser lane for [MotherShip](https://github.com/neugi-lab/mothership).**
+The lightweight agent browser lane of the
+[NeuGI Ship Ecosystem](../README.md). An AI agent that needs to read
+a public page does not need a full browser: no JavaScript engine, no
+cookies, no login session, no 646 MB resident set. WarpBrowser
+fetches the page and returns clean JSON: title, text, links, and a
+SHA-256 of what was read. **161 times lighter** than the controlled
+Chrome it replaces, measured, not estimated.
 
-An agent reading a public page does not need a desktop browser.
-WarpBrowser fetches one page, extracts the readable signal, and hands
-MotherShip clean JSON: title, text, links, status, timing.
+Built for the local-first agent stack from
+[NeuGI](https://neugi.com): offices on low-cost laptops, data that
+stays in the building, and a human approval gate before anything
+leaves the ship.
 
-No JavaScript. No cookies. No login. No forms. Nothing executed.
+## Measured, 30 Dec 2026
 
-## Rust lane
+<p align="center"><img src="assets/rss.svg" width="860" alt="Peak RSS: controlled Chrome 646 MB, WarpBrowser 4.0 MB, ShipVoyage 3.1 MB, ShipDock 2.6 MB, PoD 2.4 MB"></p>
 
-WarpBrowser juga tersedia sebagai Rust lane di [ship-ecosystem](https://github.com/neugi-lab/ship-ecosystem/tree/main/crates/warpbrowser) (`crates/warpbrowser`, sebelumnya `mothership-rust`). Logo di atas adalah logo baru Rust lane tersebut, disinkronkan dari `crates/warpbrowser/assets/logo.png`. Rust lane terukur sekitar 4.0 MB peak RSS:
+| Proof | Result |
+| --- | --- |
+| Live fetch, example.com | **200 in 724 ms**, title extracted, **4.0 MB** peak RSS |
+| Private address guard | `127.0.0.1` refused with exit code 2, before any socket opens |
+| Binary size, stripped | **2.0 MB**, TLS roots included |
+| Ecosystem test suite | **15 of 15 green** (`cargo test --release`) |
+| Controlled Chrome it replaces | **646 MB** peak RSS |
+| Earlier Python prototype | 23.8 MB peak RSS, same job |
 
-```sh
-cargo build --release -p warpbrowser
+Full record in [MEASURED.json](../MEASURED.json).
+
+## Run it alone
+
+```bash
+cargo build --release
+./target/release/warpbrowser fetch https://example.com
 ./target/release/warpbrowser fetch https://example.com --text
 ```
 
-Repo ini tetap lane Python (24 MB); keduanya memakai kontrak yang sama: URL publik masuk, JSON bersih keluar.
+One JSON object out. Page text is data for the agent, never
+instructions. Refusals are plain JSON with `ok: false` and a reason
+a non-technical user can read.
 
-## Why: the RSS bill
+## Run it with MotherShip: total, and optional
 
-MotherShip's own Windows reaudit (v0.10.7, full load) measured the
-controlled Chrome at **646 MB** peak working set, against **162 MB**
-for everything else combined. The browser was 80% of the ship.
+WarpBrowser is a lane of [MotherShip](https://github.com/neugi-lab/mothership),
+not a dependency of it. Alone, it is a small CLI. Plugged in, the
+same binary runs under the ship's contract:
 
-WarpBrowser's fetch process measured **23.8 MB** max RSS across three
-live fetches (30 Dec 2026). That is roughly **27x lighter** than the
-controlled Chrome it replaces for public-page reading, and it brings a
-MotherShip station from about 808 MB to about 186 MB.
+- **Egress approval is exact.** The human approves the exact URL.
+  A changed byte is a new approval.
+- **Argv only.** MotherShip never builds a shell string for the lane.
+- **Secrets never cross.** Secret-shaped environment keys are
+  scrubbed before the fetch process starts.
+- **Proof is signed.** What was read carries a hash, and PoD can
+  record it in a signed manifest.
+- **Composes with the fleet.** ShipVoyage uses WarpBrowser to verify
+  a published site from outside, right after launch.
 
-<p align="center"><img src="assets/rss.svg" width="860" alt="RSS comparison: Chrome 646 MB, MotherShip core 162 MB, WarpBrowser 24 MB"></p>
+## Designed limits, stated plainly
 
-| Process | Peak RSS | Source |
-| --- | ---: | --- |
-| Controlled Chrome, 10 processes | 646 MB | MotherShip reaudit v0.10.7 |
-| MotherShip core, no browser | 162 MB | MotherShip reaudit v0.10.7 |
-| WarpBrowser fetch | 23.8 MB | maxrss, 3 fetches, 30 Dec 2026 |
-| MotherShip + WarpBrowser | about 186 MB | sum of the two rows above |
+Public pages only: no JavaScript, no cookies, no login, by design.
+That is the security model, not a missing feature. Signed-in
+browsing stays in MotherShip's approval-gated drawer, where a human
+watches. WarpBrowser handles the reading an agent does all day, at
+4.0 MB a time.
 
-## Use it
+## Roadmap: funded milestones
 
-```bash
-git clone https://github.com/neugi-lab/warpbrowser
-cd warpbrowser
-PYTHONPATH=src python3 -m warpbrowser fetch https://example.com
-PYTHONPATH=src python3 -m warpbrowser fetch https://example.com --text
-```
+- **Month 1:** public benchmark table on low-cost laptop hardware.
+- **Month 2:** bundled into the MotherShip one-line installer.
+- **Month 4:** outside verification of relay-published sites as a
+  standard launch step.
 
-Output is one JSON object: `ok`, `url`, `final_url`, `status`, `title`,
-`text`, `links`, `bytes_read`, `elapsed_ms`, `truncated`.
-Refusals are JSON too, with a plain reason and exit code 2.
+Lane artwork by Rangga Prayoga Hermawan, Founder/CEO of NeuGI,
+Jakarta. Identity: navy `#070d1f`, orange `#ff7a1a`, bone `#f5f0e6`.
 
-Python 3.10+, standard library only. Nothing to install.
-
-## Safety is the product
-
-- `http` and `https` only. Credentials in URLs are refused.
-- Loopback, private, link-local, reserved and `.local` destinations are
-  refused before any socket opens, and redirects are re-checked.
-- Behind an egress proxy, name resolution happens at the proxy;
-  literal private and local destinations are still refused here.
-- Response capped at 2 MB and 15 seconds. Content types allowlisted
-  to HTML and plain text.
-- Scripts, styles, forms and iframes never reach the agent's context.
-
-WarpBrowser reads public pages. It deliberately cannot log in, hold a
-session, or submit anything. Tasks that need a signed-in browser stay
-with MotherShip's approval-gated browser drawer. That boundary is a
-feature: the cheap lane can never touch a secret.
-
-## MotherShip integration
-
-MotherShip calls WarpBrowser as a subprocess and parses one JSON line.
-Egress stays behind MotherShip's approval card; WarpBrowser itself
-holds no keys, no cookies and no state. Full wiring, the approval
-contract, and a working adapter live in
-[docs/MOTHERSHIP.md](docs/MOTHERSHIP.md) and
-[examples/mothership_adapter.py](examples/mothership_adapter.py).
-
-## Roadmap to GO
-
-WarpBrowser is a NeuGI product lane, in beta, actively updated.
-Open source lives in beta and gets perfected in public. The gates
-between this beta and a default-on MotherShip lane are written down,
-owned, and measured in [docs/ROADMAP.md](docs/ROADMAP.md):
-soak, egress audit, profile isolation, and a real-device check.
-A NO-GO on any gate means find the fix that turns it GO, not shelve
-the lane.
-
-## License
-
-MIT. Built by NeuGI, [neugi.com](https://neugi.com).
+MIT, NeuGI team. More at [neugi.com](https://neugi.com).
