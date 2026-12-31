@@ -1,0 +1,71 @@
+name: rust-fix (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Extract Rust workspace, drop Python lane, add CI, commit
+        run: |
+          set -eu
+          echo '--- tarball contents ---'
+          tar -tzf warpbrowser-rust-fix.tar.gz | head -n 300
+          rm -rf pyproject.toml src/warpbrowser tests
+          tar -xzf warpbrowser-rust-fix.tar.gz
+          rm -rf pyproject.toml src/warpbrowser
+          find . -name '*.py' -not -path './.git/*' -delete
+          rm -f warpbrowser-rust-fix.tar.gz .github/workflows/rust-fix.yml
+          test -f Cargo.toml
+          if ! grep -q 'https://www.neugi.com/#mothership' README.md || ! grep -q 'July 2025' README.md; then
+            printf '\n---\n\nPart of the NeuGI MotherShip: https://www.neugi.com/#mothership - Rangga Prayoga Hermawan, Founder/CEO of NeuGI, Jakarta, since July 2025.\n' >> README.md
+          fi
+          mkdir -p .github/workflows
+          cat > .github/workflows/ci.yml <<'EOF'
+          name: CI
+          on:
+            push:
+              branches: [main]
+            pull_request:
+            workflow_dispatch:
+          permissions:
+            contents: read
+          jobs:
+            test:
+              runs-on: ubuntu-latest
+              steps:
+                - uses: actions/checkout@v4
+                - uses: dtolnay/rust-toolchain@stable
+                - name: cargo test --release
+                  run: cargo test --release
+                - name: Smoke fetch example.com
+                  run: |
+                    cargo build --release
+                    ./target/release/warpbrowser fetch https://example.com | tee /tmp/fetch.out
+                    grep -qi 'example' /tmp/fetch.out
+                - name: SSRF guard refuses loopback
+                  run: |
+                    set +e
+                    ./target/release/warpbrowser fetch http://127.0.0.1/ > /tmp/ssrf.out 2>&1
+                    code=$?
+                    cat /tmp/ssrf.out
+                    echo "exit=$code"
+                    test "$code" -ne 0
+          EOF
+          grep -qx '/target' .gitignore 2>/dev/null || grep -qx 'target/' .gitignore 2>/dev/null || echo '/target' >> .gitignore
+          cargo test --release
+          rm -rf target
+          echo '--- python files left (must be none) ---'
+          find . -name '*.py' -not -path './.git/*' -print
+          test -z "$(find . -name '*.py' -not -path './.git/*' -print -quit)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'feat: replace Python prototype with real Rust workspace (warpbrowser + shipcore)'
+          git push origin HEAD:main
