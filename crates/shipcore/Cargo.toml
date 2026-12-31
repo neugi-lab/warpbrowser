@@ -1,0 +1,10 @@
+[package]
+name = "shipcore"
+description = "Shared core for the NeuGI MotherShip Rust ecosystem"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+sha2 = "0.10"
+serde_json = "1.0"

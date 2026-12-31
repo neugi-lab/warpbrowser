@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/shipcore", "crates/warpbrowser"]
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.1.0"
+authors = ["NeuGI team <dev@neugi.com>"]
+homepage = "https://neugi.com"
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

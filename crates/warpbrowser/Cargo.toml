@@ -1,0 +1,11 @@
+[package]
+name = "warpbrowser"
+description = "Lightweight agent browser lane for NeuGI MotherShip: public pages to clean JSON"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+shipcore = { path = "../shipcore" }
+serde_json = "1.0"
+ureq = { version = "2.12", default-features = false, features = ["tls"] }

@@ -1,0 +1,42 @@
+{
+  "measured": "2026-12-30",
+  "host": "build host, cargo 1.101.0, release LTO stripped",
+  "tests": {
+    "total": 15,
+    "passed": 15,
+    "shipcore": 3,
+    "warpbrowser": 4,
+    "shipdock": 4,
+    "pod": 2,
+    "shipvoyage": 2
+  },
+  "binaries_bytes": {
+    "shipvoyage": 651920,
+    "warpbrowser": 2055336,
+    "shipdock": 458496,
+    "pod": 635672
+  },
+  "peak_rss_kib": {
+    "warpbrowser_fetch_example_com": 4064,
+    "shipvoyage_run": 3112,
+    "shipdock_run": 2620,
+    "pod_manifest": 2368
+  },
+  "comparison_mb": {
+    "controlled_chrome": 646,
+    "mothership_core": 162,
+    "warpbrowser_python_old": 23.8,
+    "warpbrowser_rust": 4.0
+  },
+  "proofs": {
+    "warp_live_fetch": "https://example.com 200, title Example Domain, 724 ms",
+    "warp_guard": "127.0.0.1 refused exit 2 before socket",
+    "dock_jail": "bwrap+netns echo ok 11 ms, unshare-first fix for container loopback",
+    "voyage_fanout": "6 steps x 0.5 s parallel + assemble, 931 to 934 ms total in independent QC rerun (31 Dec 2026), 7 done. Earlier 510 ms figure was not reproduced and is withdrawn.",
+    "voyage_kill_resume": "kill -9 mid-run, resume recovered [slow], first executed 1x, 3/3 done, journal chain ok",
+    "launch_rollback": "v1 to v2 publish, rollback swap 0.043 ms, current serves v1",
+    "launch_serve": "HTTP 200 with X-ShipVoyage-Version header",
+    "pod": "keygen, manifest, Ed25519 sign, verify, verify-sig all ok; tamper detected in tests"
+  },
+  "correction_2026_12_31": "voyage_fanout corrected from 510 ms to the reproduced 931 to 934 ms range after independent QC rerun. No other measured value changed."
+}
